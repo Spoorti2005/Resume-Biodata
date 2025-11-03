@@ -1,0 +1,142 @@
+/* Basic reset & variables */
+:root{
+  --blue-dark: #0b3d91; /* deep blue */
+  --blue-mid: #2672c8;
+  --blue-light: #cfe9ff;
+  --bg: linear-gradient(180deg, rgba(10,32,72,0.95), rgba(38,114,200,0.92));
+  --max-width: 980px;
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#072a4b}
+body{background:linear-gradient(180deg,#f5f9ff,#eaf4ff); -webkit-font-smoothing:antialiased}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+/* Header */
+.site-header{background:var(--blue-light);border-bottom:4px solid rgba(38,114,200,0.12);box-shadow:0 6px 20px rgba(9,30,60,0.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0.8rem}
+.brand{font-weight:700;color:var(--blue-dark);text-decoration:none}
+.nav-toggle{display:none;background:none;border:0;font-size:1.2rem}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0.5rem}
+.main-nav a{display:inline-block;padding:0.5rem 0.75rem;border-radius:8px;text-decoration:none;color:var(--blue-dark);font-weight:600}
+.main-nav a:hover, .main-nav a:focus{background:rgba(38,114,200,0.08);outline:none}
+.main-nav a.active{background:var(--blue-mid);color:white}
+
+/* Hero / profile card */
+.hero{display:flex;align-items:center;justify-content:center;padding:2rem 0}
+.profile-card{display:flex;gap:1.2rem;align-items:center;width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(245,251,255,0.96));padding:1rem;border-radius:var(--radius);box-shadow:0 10px 30px rgba(9,30,60,0.06);border:3px solid rgba(10,32,72,0.06)}
+.profile-img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 8px 18px rgba(9,30,60,0.12)}
+.profile-info h1{margin:0;font-size:1.6rem}
+.profile-info .meta{margin:0.5rem 0;color:#234b7a}
+.profile-info .links a{margin-right:0.5rem}
+
+.btn{display:inline-block;padding:0.6rem 1rem;border-radius:10px;background:linear-gradient(90deg,var(--blue-mid),var(--blue-dark));color:white;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(38,114,200,0.18);transition:transform .18s ease, box-shadow .18s ease}
+.btn:hover, .btn:focus{transform:translateY(-3px);box-shadow:0 10px 24px rgba(38,114,200,0.24)}
+
+/* framed sections */
+.framed{margin:1.25rem 0;padding:1rem;border-radius:14px;background:white;border:4px solid rgba(10,32,72,0.06);box-shadow:0 8px 30px rgba(9,30,60,0.04)}
+.framed h2{margin-top:0}
+.education-list{padding-left:1rem}
+
+/* Bio grid */
+.bio-grid{display:grid;grid-template-columns:180px 1fr;gap:1rem;align-items:start}
+.bio-table{width:100%;border-collapse:collapse}
+.bio-table th{text-align:left;padding:0.5rem 0;color:var(--blue-dark);width:34%}
+.bio-table td{padding:0.5rem 0}
+.contact-small{margin-top:1rem}
+
+/* Footer */
+.site-footer{padding:1rem 0;text-align:center;color:#234b7a}
+
+/* Fade-in animations */
+.fade-in{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .bio-grid{grid-template-columns:120px 1fr}
+  .profile-card{flex-direction:column;align-items:center;text-align:center}
+  .profile-img{width:140px;height:140px}
+  .main-nav{position:absolute;right:1rem;top:64px;background:transparent}
+}
+
+@media (max-width:700px){
+  .main-nav{display:none}
+  .nav-toggle{display:block}
+  .main-nav.open{display:block;position:absolute;right:0;top:64px;background:white;padding:0.5rem;border-radius:8px;box-shadow:0 8px 30px rgba(9,30,60,0.08)}
+  .main-nav ul{flex-direction:column}
+  .container{padding:1rem}
+  .bio-grid{grid-template-columns:1fr;}
+}
+
+/* accessible hidden text */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Ensure consistent spacing for all sections in main */
+.site-main {
+  max-width: 900px;        /* keeps everything centered below profile */
+  margin: 2rem auto;       /* center horizontally */
+  padding: 0 1rem;         /* side padding */
+}
+
+/* Profile hero section */
+.hero {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Profile card */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 800px;
+}
+
+/* Profile image */
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ddd;
+}
+
+/* Profile text */
+.profile-info h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* General section styling */
+.container.framed {
+  background: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin: 1.5rem auto;     /* same spacing between all sections */
+  max-width: 800px;        /* aligns with profile card */
+}
+
+/* Headings */
+.container.framed h2 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  color: #222;
+}
+
+/* Lists */
+.container.framed ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+
